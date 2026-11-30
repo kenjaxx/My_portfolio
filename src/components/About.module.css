@@ -7,659 +7,266 @@
   margin: 0 auto;
 }
 
-/* align-items: center puts the photo at the vertical middle of the text */
+/* --- Heading: same label + title as Certifications and Projects --- */
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--cyan);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #f1f5f9;
+  margin-bottom: 2.5rem;
+  letter-spacing: -0.02em;
+}
+
+/* --- Layout: photo on the left, text on the right --- */
+
 .grid {
   display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 3rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 4rem;
+  align-items: start;
 }
 
-/* --- Photo column --- */
+/* --- Photo ---
+   A square with rounded corners and one soft, static glow behind it. */
 
-.photoCol {
+.photoWrap {
   position: relative;
-  align-self: stretch;
-  /* cancel the section's 7rem padding so the strap starts at the section's top edge */
-  margin: -7rem 0;
-  min-height: 640px;
-}
-
-.lanyardWrap {
-  position: absolute;
-  inset: 0;
-  /* the strap fades in from the top instead of being cut off */
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 14%);
-}
-
-/* Square stage. Everything inside is sized in % of it, so the whole
-   composition scales together on smaller screens. */
-.stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
   isolation: isolate;
 }
 
-/* Soft glow behind the photo. It only turns and swells (transform), which the
-   GPU handles on its own. It used to also animate border-radius, which forces
-   a repaint on every frame. */
-.blob {
+.photoWrap::before {
+  content: '';
   position: absolute;
-  left: 5%;
-  top: 5%;
-  width: 90%;
-  height: 90%;
-  z-index: 0;
-  border-radius: 50%;
+  inset: -10%;
+  z-index: -1;
   background: radial-gradient(
-    circle at 30% 30%,
-    rgba(0, 212, 255, 0.42),
-    rgba(124, 58, 237, 0.32) 60%,
-    transparent 72%
+    closest-side,
+    rgba(0, 212, 255, 0.16),
+    rgba(124, 58, 237, 0.1) 60%,
+    transparent
   );
-  animation: blobMorph 8s ease-in-out infinite;
   pointer-events: none;
 }
 
-/* Dashed ring, a little larger than the photo, slowly turning */
-.orbit {
-  position: absolute;
-  inset: -3%;
-  z-index: 1;
-  border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.18);
-  animation: orbitSpin 16s linear infinite;
-  pointer-events: none;
-}
-
-.orbit i {
-  position: absolute;
-  left: 50%;
-  border-radius: 50%;
-}
-
-.orbitDotA {
-  top: -4px;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  background: var(--cyan);
-  box-shadow: 0 0 10px var(--cyan);
-}
-
-.orbitDotB {
-  bottom: -3px;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  background: var(--purple);
-  box-shadow: 0 0 8px var(--purple);
-}
-
-/* The photo: a full circle that fills almost the whole stage,
-   matching the dashed orbit ring, so there's no visible gap or
-   mismatched background around it. */
-.arch {
-  position: absolute;
-  left: 3%;
-  top: 3%;
-  width: 94%;
-  height: 94%;
-  z-index: 2;
+.photoFrame {
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   background: linear-gradient(135deg, #1a1040, #0c1a2e);
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
 }
 
 .photo {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
-  display: block;
 }
 
 .photoFallback {
-  width: 100%;
-  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
   font-family: var(--font-mono);
   font-size: 3rem;
   font-weight: 700;
   color: var(--cyan);
 }
 
-@keyframes orbitSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes blobMorph {
-  0%,
-  100% {
-    transform: rotate(0deg) scale(1);
-  }
-  50% {
-    transform: rotate(180deg) scale(1.08);
-  }
-}
-
 /* --- Text column --- */
 
 .textCol {
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-  /* lets the cards shrink inside the grid instead of widening the page */
+  /* lets long words wrap inside the grid instead of widening the page */
   min-width: 0;
 }
 
-.badge {
-  display: inline-flex;
-  align-self: flex-start;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  background: rgba(0, 212, 255, 0.08);
-  border: 1px solid rgba(0, 212, 255, 0.25);
-  padding: 0.35rem 0.9rem;
-  border-radius: 20px;
+.intro {
+  max-width: 36rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: #e2e8f0;
 }
 
-.heading {
-  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: #f8fafc;
+/* --- Education and professional background ---
+   Two plain rows separated by hairlines: a short heading on the left,
+   the details on the right. */
+
+.rows {
+  margin-top: 2.25rem;
 }
 
-/* "Full Stack" rests on the cyan-white-purple look from the old design.
-   The .shine class (added from About.jsx once the section is in view) plays
-   one light sweep that ends exactly on that resting position. */
-.headingGradient {
-  background: linear-gradient(
-    110deg,
-    var(--cyan) 20%,
-    #ffffff 40%,
-    var(--purple) 60%,
-    var(--cyan) 80%
-  );
-  background-size: 250% 100%;
-  background-position: 50% 0;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.6rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.shine {
-  animation: shine 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) 1 both;
+.row:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-@keyframes shine {
-  from {
-    background-position: 140% 0;
-  }
-  to {
-    background-position: 50% 0;
-  }
-}
-
-.bio {
-  color: var(--text-muted);
-  line-height: 1.85;
+.rowTitle {
+  padding-top: 0.15rem;
   font-size: 1.05rem;
-  max-width: 560px;
-}
-
-/* --- Spotlight flip cards ---
-
-   --c (set inline from ABOUT.cards in data.js) is the card's accent color.
-   --mx / --my (set by the pointer handler in About.jsx) are the cursor
-   position inside the card, in px.
-
-   The front face has three layers of light:
-     ::before  a soft glow that follows the cursor
-     ::after   a thin bright ring on the edge, strongest near the cursor
-     .icon     the accent-colored icon tile, which lifts a little on hover
-   The turn is a 3D rotation of .inner. Both faces sit on top of each other
-   and hide their backs (backface-visibility), so only one shows at a time. */
-
-.cardsWrap {
-  width: 100%;
-  max-width: 660px;
-  padding-top: 1.4rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  text-align: left;
-}
-
-.cardsLabel {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
   color: var(--cyan);
-  margin-bottom: 0.9rem;
 }
 
-.cards {
+.rowBody {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.logoFallback {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  color: var(--cyan);
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+}
+
+.detail {
+  min-width: 0;
+}
+
+.itemHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+}
+
+.itemTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f1f5f9;
+}
+
+.itemSub {
+  margin-top: 0.15rem;
+  font-size: 1.05rem;
+  color: #b7c0d1;
+}
+
+.itemMeta {
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+}
+
+/* "Completed in 2026": plain text in a quiet pill, so the internship is
+   never read as current. */
+.status {
+  padding: 0.1rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: rgba(0, 212, 255, 0.08);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--cyan);
+}
+
+.listLabel {
+  margin-top: 1.1rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.list {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.cardItem {
-  perspective: 900px;
-}
-
-.card {
-  --mx: 50%;
-  --my: 0%;
-  display: block;
-  position: relative;
-  width: 100%;
-  height: 160px;
+  gap: 0.4rem 1.5rem;
+  margin: 0.5rem 0 0;
   padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
-.card:focus-visible {
-  outline: 2px solid var(--c, var(--cyan));
-  outline-offset: 3px;
-  border-radius: 12px;
-}
-
-.inner {
-  display: block;
+.list li {
   position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding-left: 1rem;
+  font-size: 1.02rem;
+  color: #d0d7e4;
 }
 
-.flipped .inner {
-  transform: rotateY(180deg);
-}
-
-.face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.1rem 1.2rem;
-  border-radius: 12px;
-  background: #111118;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transition: border-color 0.25s ease;
-}
-
-.front {
-  justify-content: flex-end;
-}
-
-/* Soft glow that follows the cursor */
-.front::before {
+.list li::before {
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    240px circle at var(--mx) var(--my),
-    color-mix(in srgb, var(--c) 22%, transparent),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-/* Thin ring on the edge that brightens near the cursor.
-   Same masking trick as the navbar and the glass buttons. */
-.front::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(170px circle at var(--mx) var(--my), var(--c), transparent 70%);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-/* Keyboard focus lights the card too, so keyboard users get the same feedback. */
-.card:focus-visible .front::before,
-.card:focus-visible .front::after {
-  opacity: 1;
-}
-
-@media (hover: hover) {
-  .card:hover .front::before,
-  .card:hover .front::after {
-    opacity: 1;
-  }
-
-  .card:hover .icon {
-    transform: translateY(-3px) scale(1.08);
-    background: color-mix(in srgb, var(--c) 22%, transparent);
-    border-color: color-mix(in srgb, var(--c) 60%, transparent);
-  }
-}
-
-.back {
-  justify-content: center;
-  background: #0f0f18;
-  border-color: var(--c);
-  transform: rotateY(180deg);
-}
-
-/* Icon tile in the top left of the front face */
-.icon {
-  position: absolute;
-  top: 1.1rem;
-  left: 1.2rem;
-  z-index: 1;
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  font-size: 1.1rem;
-  color: var(--c);
-  background: color-mix(in srgb, var(--c) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background 0.25s ease,
-    border-color 0.25s ease;
-}
-
-/* Small card number in the top right corner */
-.num {
-  position: absolute;
-  top: 1.2rem;
-  right: 1.2rem;
-  z-index: 1;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  color: var(--text-dim);
-  user-select: none;
-}
-
-.cardTitle {
-  position: relative;
-  z-index: 1;
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #f1f5f9;
-}
-
-.hint {
-  position: relative;
-  z-index: 1;
-  margin-top: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--text-dim);
-}
-
-/* Phones and tablets say "Tap", mice say "Click". */
-.hintMouse {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hintTouch {
-    display: none;
-  }
-
-  .hintMouse {
-    display: inline;
-  }
-}
-
-.cardText {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #c5cddc;
-}
-
-/* --- Timeline (education + experience) --- */
-
-.timeline {
-  list-style: none;
-  position: relative;
-  width: 100%;
-  max-width: 660px;
-  margin: 0;
-  padding: 0 0 0 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  text-align: left;
-}
-
-/* Vertical line running through the dots */
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: 26px;
-  bottom: 26px;
-  width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(var(--cyan), var(--purple), var(--green));
-}
-
-.tlItem {
-  position: relative;
-}
-
-.dot {
-  position: absolute;
-  left: -26px;
-  top: 50%;
-  width: 12px;
-  height: 12px;
-  margin-top: -6px;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--cyan);
-  box-shadow: 0 0 10px var(--cyan);
 }
 
-/* The current role: a green dot with a ring that spreads out and fades.
-   The ring is a separate layer that only scales and fades (transform and
-   opacity), so it never repaints. The old version animated box-shadow. */
-.dotNow {
-  background: var(--green);
-  box-shadow: 0 0 10px var(--green);
-}
-
-.dotNow::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2px solid var(--green);
-  animation: nowRing 2s ease-out infinite;
-  pointer-events: none;
-}
-
-@keyframes nowRing {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-
-.eduCard {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 12px;
-  padding: 1rem 1.2rem;
-  transition:
-    transform 0.25s,
-    border-color 0.25s,
-    background 0.25s;
-}
-
-.eduCard:hover {
-  transform: translateX(4px);
-  border-color: rgba(0, 212, 255, 0.4);
-  background: rgba(0, 212, 255, 0.04);
-}
-
-.eduBadge {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--cyan), var(--purple));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #0a0a0f;
-  flex-shrink: 0;
-}
-
-.expBadge {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--purple), var(--cyan));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #0a0a0f;
-  flex-shrink: 0;
-}
-
-.eduBadgeImg {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  object-fit: contain;
-  background: #fff;
-  padding: 4px;
-  flex-shrink: 0;
-}
-
-.eduSchool {
-  font-weight: 600;
-  color: #f1f5f9;
-  font-size: 0.95rem;
-}
-
-.eduDegree {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-top: 0.15rem;
-}
-
-/* --- Reduced motion: keep the layout, stop the moving parts ---
-   The cards still turn over, they just do it instantly. */
-
-@media (prefers-reduced-motion: reduce) {
-  .orbit,
-  .blob,
-  .shine {
-    animation: none;
-  }
-
-  .dotNow::after {
-    display: none;
-  }
-
-  .inner,
-  .face,
-  .icon {
-    transition: none;
-  }
-}
-
-/* --- Tablet / mobile --- */
+/* --- Tablet: one column, smaller photo --- */
 
 @media (max-width: 900px) {
   .grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
   }
 
   .photoCol {
-    align-self: auto;
-    margin: -2rem 0 0;
-    height: 520px;
-    min-height: 0;
-    align-items: center;
-  }
-
-  .stage {
-    max-width: 280px;
-    margin: 0 auto;
-  }
-
-  .badge {
-    align-self: center;
-  }
-
-  .textCol {
-    text-align: center;
-    align-items: center;
+    max-width: 240px;
   }
 }
 
-/* Phones: the cards stack one per row so the text keeps a comfortable width */
-@media (max-width: 560px) {
-  .cards {
-    grid-template-columns: 1fr;
+/* --- Phone: the row heading moves above its details --- */
+
+@media (max-width: 640px) {
+  .section {
+    padding: 5rem 1.25rem;
   }
 
-  .card {
-    height: 150px;
+  .photoCol {
+    max-width: 200px;
   }
-}
 
-@media (max-width: 360px) {
-  .card {
-    height: 175px;
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1.4rem 0;
+  }
+
+  .list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

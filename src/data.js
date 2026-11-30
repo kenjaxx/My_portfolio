@@ -251,70 +251,45 @@ export const PROFILE = {
 }
 
 // Content for the About section.
+// Content for the About section.
+//   intro             the opening paragraph
+//   education         degree, school and graduation date
+//   experience        the internship. It is finished, so `status` says so
+//                     and the About section shows it as completed.
+//   responsibilities  keep this list short and only list what you really did
 export const ABOUT = {
-  badge: 'About',
-  headingGradient: 'Full Stack',
-  headingRest: 'Developer.',
-  bio: 'I care about the details: fast, accessible, responsive interfaces backed by clean data, from the first component to the final deploy.',
+  heading: 'About Me',
+  intro:
+    "I'm Kenji Ermita, an Information Technology graduate from Cebu Institute of Technology – University. I enjoy building practical software applications, exploring modern technologies, and solving technical problems through development.",
 
-  // The flip cards under the bio. Click or tap a card to turn it over.
-  //   num    the big faint number on the front
-  //   title  the short line on the front
-  //   text   the longer line on the back (keep it under about 140 characters)
-  //   color  tints the card's accent bar, watermark number and back border
-  cards: [
-    {
-      id: 'fullstack',
-      num: '01',
-      title: 'Full-stack range',
-      text: 'I work across the whole stack, from interface to API to database, so I can pick up whatever the next task needs.',
-      color: '#00d4ff',
-    },
-    {
-      id: 'ownership',
-      num: '02',
-      title: 'I own my work',
-      text: "Give me a task and I'll see it through: build it, test it, fix what breaks and keep you updated.",
-      color: '#00ff88',
-    },
-    {
-      id: 'learn',
-      num: '03',
-      title: 'I learn fast',
-      text: 'New language, framework or tool? The fundamentals carry over, so I pick things up fast and get productive early.',
-      color: '#a78bfa',
-    },
-    {
-      id: 'ready',
-      num: '04',
-      title: 'Ready to contribute',
-      text: 'I can start on real tasks quickly: clean, readable code, team conventions followed, and help asked for early instead of getting stuck.',
-      color: '#ffca28',
-    },
-  ],
+  education: {
+    degree: 'Bachelor of Science in Information Technology',
+    school: 'Cebu Institute of Technology – University (CIT-U)',
+    graduated: 'May 2026',
+  },
 
-  // `education` and `experience` below feed the two cards under the flip cards.
-  // `stats`, `location` and `phone` are not shown in the About section any more;
-  // they are kept in case another component reads them.
-  // For stats, `num` + `suffix` count up. `text` is shown as-is (no counting).
+  experience: {
+    role: 'IT Intern (OJT)',
+    company: 'Knowles Training Institute',
+    location: 'Remote, Singapore',
+    status: 'Completed in 2026',
+    responsibilities: [
+      'Website monitoring',
+      'WordPress-related tasks',
+      'Content updates',
+      'Work tracking',
+    ],
+  },
+
+  // Read by the Hero (location). `stats` and `phone` are not shown anywhere
+  // right now; they are kept in case another component reads them.
+  location: 'Cebu, Philippines',
+  phone: '',
   stats: [
     { num: 30, suffix: '+', label: 'Technologies' },
     { num: 3, suffix: '', label: 'Live apps' },
     { text: '<24h', label: 'Reply time' },
   ],
-
-  location: 'Cebu, Philippines',
-  phone: '',
-  education: {
-    school: 'Cebu Institute of Technology - University (CIT-U)',
-    degree: 'BS Information Technology',
-    period: 'IT Graduate',
-  },
-  experience: {
-    company: 'Knowles Training Institute',
-    role: 'IT Intern (OJT)',
-    period: '2026 · Remote, Singapore',
-  },
 }
 
 // Flat list used by the animated tech timeline strip in Hero.
