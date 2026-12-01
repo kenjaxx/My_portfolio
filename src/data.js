@@ -1,5 +1,6 @@
 export const NAV_LINKS = [
   { label: 'about', href: '#about' },
+  { label: 'skills', href: '#skills' },
   { label: 'certs', href: '#certifications' },
   { label: 'projects', href: '#projects' },
   { label: 'contact', href: '#contact' },
@@ -56,6 +57,48 @@ export const SKILL_GROUPS = [
       { name: 'Railway', color: '#a06afe' },
       { name: 'ServiceNow', color: '#62d84e' },
     ],
+  },
+]
+
+
+
+
+export const SKILL_CATEGORIES = [
+  {
+    key: 'languages',
+    label: 'Programming Languages',
+    accent: '#00d4ff',
+    skills: ['JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'C', 'SQL'],
+  },
+  {
+    key: 'frontend',
+    label: 'Frontend Development',
+    accent: '#a78bfa',
+    skills: ['React', 'Next.js', 'HTML', 'CSS', 'Tailwind CSS'],
+  },
+  {
+    key: 'backend',
+    label: 'Backend Development',
+    accent: '#00ff88',
+    skills: ['Django', 'REST APIs', 'Node.js', '.NET'],
+  },
+  {
+    key: 'database',
+    label: 'Database',
+    accent: '#ffca28',
+    skills: ['PostgreSQL', 'MySQL', 'Supabase', 'Firebase'],
+  },
+  {
+    key: 'tools',
+    label: 'Tools & Technologies',
+    accent: '#f472b6',
+    skills: ['Git', 'GitHub', 'Postman', 'VS Code', 'Claude Code'],
+  },
+  {
+    key: 'cloud',
+    label: 'Cloud & Deployment',
+    accent: '#fb923c',
+    skills: ['Vercel', 'Render'],
   },
 ]
 

@@ -8,8 +8,7 @@ import {
   FaMapMarkerAlt,
 } from 'react-icons/fa'
 import RetroGrid from './RetroGrid'
-import { ABOUT, CONTACT, TIMELINE_SKILLS } from '../data'
-import { SKILL_ICONS } from '../skillIcons'
+import { ABOUT, CONTACT } from '../data'
 import { getDeviceTier } from '../utils/deviceTier'
 import styles from './Hero.module.css'
 
@@ -185,28 +184,6 @@ export default function Hero() {
               </a>
             )}
           </div>
-        </motion.div>
-
-        {/* Static tech stack, from the same list the old timeline used */}
-        <motion.div className={styles.tech} variants={item}>
-          <p className={styles.techLabel}>Tech I work with</p>
-          <ul className={styles.techList}>
-            {TIMELINE_SKILLS.map((skill) => {
-              const Icon = SKILL_ICONS[skill.name]
-              return (
-                <li key={skill.name} className={styles.chip}>
-                  {Icon && (
-                    <Icon
-                      className={styles.chipIcon}
-                      style={{ color: skill.color }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  {skill.name}
-                </li>
-              )
-            })}
-          </ul>
         </motion.div>
       </motion.div>
     </section>

@@ -21,16 +21,20 @@ import {
   FaCogs,
   FaCode,
   FaWind,
+  FaFire,
+  FaMicrosoft,
 } from 'react-icons/fa'
 
 // One place that maps a skill's display name to its icon.
-// Used by the Skills section and the TechTimeline strip in the hero.
+// Used by the Technical Skills cards (and any other component that needs a skill icon).
 // Every icon comes from react-icons/fa, so no extra install is needed.
 export const SKILL_ICONS = {
   JavaScript: FaJs,
   TypeScript: FaCode,
   Python: FaPython,
   Java: FaJava,
+  'C#': FaCode,
+  C: FaCode,
   HTML: FaHtml5,
   CSS: FaCss3Alt,
   SQL: FaDatabase,
@@ -39,9 +43,11 @@ export const SKILL_ICONS = {
   'Tailwind CSS': FaWind,
   Django: FaServer,
   'Node.js': FaNodeJs,
+  '.NET': FaMicrosoft,
   'REST API': FaPlug,
+  'REST APIs': FaPlug,
   Supabase: FaDatabase,
-  Firebase: FaServer,
+  Firebase: FaFire,
   MySQL: FaDatabase,
   PostgreSQL: FaDatabase,
   Prisma: FaDatabase,
@@ -58,6 +64,7 @@ export const SKILL_ICONS = {
   AWS: FaAws,
   Android: FaAndroid,
   Vercel: FaServer,
+  Render: FaServer,
   Railway: FaTrain,
   ServiceNow: FaCogs,
 }
